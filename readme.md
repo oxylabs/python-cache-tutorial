@@ -12,13 +12,31 @@
     + [Install the required libraries](#install-the-required-libraries)
     + [Method 1: Python caching using a manual decorator](#method-1-python-caching-using-a-manual-decorator)
     + [Method 2: Python caching using LRU cache decorator](#method-2-python-caching-using-lru-cache-decorator)
+  * [What is caching in Python?](#what-is-caching-in-python)
     + [Performance comparison](#performance-comparison)
+  * [Practical use cases](#practical-use-cases)
+  * [Why choose Oxylabs?](#why-choose-oxylabs)
+  * [FAQ](#faq)
+  * [Learn more](#learn-more)
+  * [Contacts](#contacts)
 
 This article will show you how to use caching in Python with your web
 scraping tasks. You can read the [<u>full
 article</u>](https://oxylabs.io/blog/python-cache-how-to-use-effectively?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877)
 on our blog, where we delve deeper into the different caching
 strategies.
+
+## What is caching in Python?
+
+Caching stores the result of an expensive call so that the next identical call returns the stored
+value instead of doing the work again. In Python that usually means a dictionary keyed by the
+function's arguments, wrapped around the function by a decorator — the pattern this Python cache
+tutorial builds twice, first by hand and then with the standard library.
+
+The cost it removes is whatever sits behind the function: a slow computation, a database round
+trip, or an HTTP request. That last one makes caching a natural fit for web scraping, where the
+same page is often needed more than once in a run. The trade is memory for time, and `maxsize`
+is where you set the balance.
 
 ## How to implement a cache in Python
 
@@ -267,3 +285,58 @@ your code can significantly improve overall performance and speed.
 
 Feel free to visit our [<u>blog</u>](https://oxylabs.io/blog?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877) for an
 array of intriguing web scraping topics that will keep you hooked!
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Caching an expensive function | A decorator that stores a result and returns it on the next call |
+| A hand-written cache | A dictionary keyed by the function's arguments, built from scratch |
+| `functools.lru_cache` | The same effect from the standard library, with a bounded cache size |
+| Measuring the gain | Timed runs with and without the cache, side by side |
+| Repeated scraping requests | Avoiding a second fetch of a page already retrieved in this run |
+| Choosing a cache size | What `maxsize` changes, and when the eviction policy starts to matter |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### What is the difference between a manual cache and `lru_cache`?
+
+Behaviour, mostly none; maintenance, quite a lot. `functools.lru_cache` is tested, thread-safe, bounded by `maxsize` and gives you `cache_info()` for hit and miss counts. Writing the dictionary yourself is worth doing once to see the mechanism, as this tutorial does.
+
+### What does `maxsize` do?
+
+It caps how many results are kept. When the cache is full the least recently used entry is discarded. `maxsize=None` keeps everything, which is fine for a short script and a slow leak in a long-running process.
+
+### Which functions should not be cached?
+
+Any function whose result depends on something other than its arguments — the current time, a random draw, a changing file — and any function with side effects. The cache will happily return a stale answer forever.
+
+### Does the cache survive between runs?
+
+No. `lru_cache` lives in memory and disappears with the process. For persistence across runs, write results to disk or to a store such as Redis.
+
+### How does caching help a web scraper?
+
+It removes duplicate requests within a run, which is faster and lighter on the target. It does not help with the harder part — reaching the page at all. That is what [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877) handles, by performing the request and returning the finished HTML.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877)
+- [Python caching: how to use it effectively](https://oxylabs.io/blog/python-cache-how-to-use-effectively?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877) — the full write-up
+- [Python web scraping](https://oxylabs.io/blog/python-web-scraping?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877) — where caching fits in a scraper
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=python-cache-tutorial&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
